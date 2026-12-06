@@ -53,7 +53,7 @@
   },
   "overrides": {
     "eslint": {
-      "minimatch": "11.0.4"
+      "minimatch": "11.0.10"
     }
   },
   "omp": {
