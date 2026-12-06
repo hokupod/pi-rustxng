@@ -47,13 +47,13 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "eslint": "10.14.0",
+    "eslint": "10.16.0",
     "globals": "17.14.0",
     "prettier": "3.9.10"
   },
   "overrides": {
     "eslint": {
-      "minimatch": "11.0.4"
+      "minimatch": "11.0.10"
     }
   },
   "omp": {
