@@ -2,7 +2,7 @@
 
 ## Supported targets
 
-The installer selects an official RustXNG v0.31.2 standalone executable.
+The installer selects an official RustXNG v0.40.1 standalone executable.
 
 | Platform            | Official artifact target  |
 | ------------------- | ------------------------- |
@@ -44,7 +44,7 @@ The package has separate `pi` and `omp` extension entries. OMP 18.13.2 selects t
 
 OMP reads `.mcp.json` at the package root. The `rustxng` entry starts `node ${OMP_PLUGIN_ROOT}/scripts/launch-mcp.mjs` with `timeout` set to `60000` milliseconds. OMP expands `${OMP_PLUGIN_ROOT}` to the package installation path. Node.js 22 or later must be available as `node`.
 
-The launcher resolves `PI_RUSTXNG_BIN` or the managed v0.31.2 binary using the same validation as Pi. It starts RustXNG with the fixed `standard` profile and bundled `config/settings.toml`. It forwards stdin and stdout, writes diagnostics only to stderr, and stops its child on stdin EOF or a handled termination signal. Forced termination of the launcher is not a guarantee of child cleanup.
+The launcher resolves `PI_RUSTXNG_BIN` or the managed v0.40.1 binary using the same validation as Pi. It starts RustXNG with the fixed `standard` profile and bundled `config/settings.toml`. It forwards stdin and stdout, writes diagnostics only to stderr, and stops its child on stdin EOF or a handled termination signal. Forced termination of the launcher is not a guarantee of child cleanup.
 
 OMP owns the connection, reconnection, and tool exposure. Its tools are `mcp__rustxng_search` and `mcp__rustxng_read_page`; `tools.xdev` may expose them through tool discovery. The built-in `web_search` is unchanged. Search and page reading require the same persistent connection. RustXNG's 256-URL allowlist is cleared on reconnection.
 

@@ -2,7 +2,7 @@
 
 ## 対応環境
 
-RustXNG v0.31.2 の公式 standalone executable を使用します。
+RustXNG v0.40.1 の公式 standalone executable を使用します。
 
 | 環境                | 公式 artifact の target   |
 | ------------------- | ------------------------- |
@@ -44,7 +44,7 @@ Pi の built-in MCP を無効化している場合や、別拡張で置き換え
 
 OMP はパッケージ直下の `.mcp.json` を読み込みます。`rustxng` の設定は `node ${OMP_PLUGIN_ROOT}/scripts/launch-mcp.mjs` を起動し、`timeout` に `60000` ミリ秒を指定します。`${OMP_PLUGIN_ROOT}` は OMP がパッケージ配置先に展開します。`node` コマンドで Node.js 22 以上を実行できる必要があります。
 
-ランチャーは Pi と共通の検証で `PI_RUSTXNG_BIN` または管理対象の v0.31.2 バイナリを選びます。固定の `standard` プロファイルと同梱の `config/settings.toml` で RustXNG を起動します。標準入力と標準出力を中継し、診断は標準エラー出力だけに書きます。標準入力の EOF または処理対象の終了シグナルを受けると、子プロセスを停止します。ランチャーを強制終了した場合の子プロセス終了は保証しません。
+ランチャーは Pi と共通の検証で `PI_RUSTXNG_BIN` または管理対象の v0.40.1 バイナリを選びます。固定の `standard` プロファイルと同梱の `config/settings.toml` で RustXNG を起動します。標準入力と標準出力を中継し、診断は標準エラー出力だけに書きます。標準入力の EOF または処理対象の終了シグナルを受けると、子プロセスを停止します。ランチャーを強制終了した場合の子プロセス終了は保証しません。
 
 接続、再接続、ツール公開は OMP が管理します。ツール名は `mcp__rustxng_search` と `mcp__rustxng_read_page` です。`tools.xdev` 使用時はツール探索を通じて公開される場合があります。標準の `web_search` は変更しません。検索とページ本文取得には同じ接続を使います。再接続すると RustXNG の 256 件の URL 許可リストは失われます。
 
