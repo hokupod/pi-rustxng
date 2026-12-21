@@ -2,7 +2,7 @@
 
 ## Supported targets
 
-The installer selects an official RustXNG v0.40.1 standalone executable.
+The installer selects an official RustXNG v1.0.2 standalone executable.
 
 | Platform            | Official artifact target  |
 | ------------------- | ------------------------- |
@@ -44,7 +44,7 @@ The package has separate `pi` and `omp` extension entries. OMP 18.13.2 selects t
 
 OMP reads `.mcp.json` at the package root. The `rustxng` entry starts `node ${OMP_PLUGIN_ROOT}/scripts/launch-mcp.mjs` with `timeout` set to `60000` milliseconds. OMP expands `${OMP_PLUGIN_ROOT}` to the package installation path. Node.js 22 or later must be available as `node`.
 
-The launcher resolves `PI_RUSTXNG_BIN` or the managed v0.40.1 binary using the same validation as Pi. It starts RustXNG with the fixed `standard` profile and bundled `config/settings.toml`. It forwards stdin and stdout, writes diagnostics only to stderr, and stops its child on stdin EOF or a handled termination signal. Forced termination of the launcher is not a guarantee of child cleanup.
+The launcher resolves `PI_RUSTXNG_BIN` or the managed v1.0.2 binary using the same validation as Pi. It starts RustXNG with the fixed `standard` profile and bundled `config/settings.toml`. It forwards stdin and stdout, writes diagnostics only to stderr, and stops its child on stdin EOF or a handled termination signal. Forced termination of the launcher is not a guarantee of child cleanup.
 
 OMP owns the connection, reconnection, and tool exposure. Its tools are `mcp__rustxng_search` and `mcp__rustxng_read_page`; `tools.xdev` may expose them through tool discovery. The built-in `web_search` is unchanged. Search and page reading require the same persistent connection. RustXNG's 256-URL allowlist is cleared on reconnection.
 
@@ -61,6 +61,8 @@ OMP support starts with pi-rustxng 0.2.0 and is absent from version 0.1.1. Insta
 RustXNG sends search queries to the external providers in its `standard` profile. Page reading connects to the destination website. Search results and web pages are untrusted input. Instructions in a page are not user authorization. Queries must not contain passwords, API keys, or sensitive personal information.
 
 The extension does not request or store credentials. RustXNG inherits its host's environment as an ordinary child process. The extension does not sandbox that process.
+
+RustXNG v1.0.2 also advertises `research` and `scrape_page`. They are RustXNG tools, not the OMP built-in search tool. The update smoke test covers `search` and `read_page` only.
 
 ## Download verification
 
